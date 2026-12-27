@@ -2,8 +2,8 @@ name: Build Firmware
 on:
   push:
     branches: [master, Composer]
-      pull_request:
-        branches: [master, Composer]
+  pull_request:
+    branches: [master, Composer]
 
 jobs:
   build:
