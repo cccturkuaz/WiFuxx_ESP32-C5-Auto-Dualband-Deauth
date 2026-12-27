@@ -1,4 +1,5 @@
 name: Build Firmware
+
 on:
   push:
     branches: [master, Composer]
@@ -18,6 +19,14 @@ jobs:
           esp_idf_version: v5.5.1
           target: esp32c5
           command: |
-            cp "${GITHUB_WORKSPACE}/patched_libnet/libnet80211.a" \
-               "${IDF_PATH}/components/esp_wifi/lib/esp32c5/libnet80211.a"
+            find patched_libnet -name "libnet80211.a" -exec cp {} "$IDF_PATH/components/esp_wifi/lib/esp32c5/" \;
             idf.py build
+
+      - name: Upload Firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: wifuxx-firmware
+          path: |
+            build/*.bin
+            build/**/*.bin
+            build/flasher_args.json
