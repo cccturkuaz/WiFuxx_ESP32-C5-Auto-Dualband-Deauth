@@ -1957,7 +1957,7 @@ static void battery_init(void) {
     // GPIO26 enables the XIAO's on-board divider; keep it low until we sample.
     gpio_config_t en = { .pin_bit_mask = 1ULL << BATTERY_EN_GPIO, .mode = GPIO_MODE_OUTPUT };
     gpio_config(&en);
-    gpio_set_level(BATTERY_EN_GPIO, 0);
+    gpio_set_level(BATTERY_EN_GPIO, 1);
 
     adc_unit_t unit;
     if (adc_oneshot_io_to_channel(BATTERY_ADC_GPIO, &unit, &batt_chan) != ESP_OK || unit != ADC_UNIT_1) {
@@ -1993,7 +1993,7 @@ static void battery_update(void) {
     for (int i = 0; i < BATTERY_SAMPLES; i++)
         if (adc_oneshot_read(batt_adc, batt_chan, &raw) == ESP_OK) { acc += raw; n++; }
 
-    gpio_set_level(BATTERY_EN_GPIO, 0);
+    gpio_set_level(BATTERY_EN_GPIO, 1);
     if (n == 0) return;
 
     int raw_avg = acc / n, mv_node;
