@@ -1,10 +1,10 @@
 name: Build Firmware
 
 'on':
-   workflow_dispatch:{}
-  push:
+    workflow_dispatch:{}
+    push:
     branches: [master, Composer]
-  pull_request:
+    pull_request:
     branches: [master, Composer]
 
 jobs:
